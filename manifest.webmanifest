@@ -1,0 +1,9 @@
+{
+  "name": "Sổ Chi Tiêu",
+  "short_name": "Sổ Chi Tiêu",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f5",
+  "theme_color": "#0f8b6d",
+  "lang": "vi"
+}
