@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0f8b6d">
+  <meta name="theme-color" content="#0f8b6d" id="theme-color-meta">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Sổ Chi Tiêu">
+  <meta name="apple-mobile-web-app-title" content="Sổ Chi Tiêu" id="apple-title-meta">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="stylesheet" href="style.css">
@@ -15,7 +15,7 @@
 <body>
   <main class="app">
     <header class="top">
-      <div><p class="eyebrow">QUẢN LÝ TÀI CHÍNH TBINH</p><h1>Sổ Đốt Tiền</h1></div>
+      <div><p class="eyebrow">QUẢN LÝ TÀI CHÍNH CÁ NHÂN</p><h1 id="app-name-heading">Sổ Chi Tiêu</h1></div>
       <div class="avatar">₫</div>
     </header>
 
@@ -26,6 +26,16 @@
         <div><span class="dot income"></span><span class="muted">Thu nhập</span><b id="income">0 ₫</b></div>
         <div><span class="dot expense"></span><span class="muted">Chi tiêu</span><b id="expense">0 ₫</b></div>
       </div>
+    </section>
+
+    <section class="section-head"><h2>Tùy chỉnh ứng dụng</h2><span class="muted">Đổi tên và màu sắc</span></section>
+    <section class="card settings">
+      <label>Tên ứng dụng<input id="app-name-input" maxlength="32" value="Sổ Chi Tiêu" placeholder="Nhập tên ứng dụng"></label>
+      <div class="color-setting">
+        <label for="accent-color">Màu chủ đạo</label>
+        <div class="color-row"><input id="accent-color" type="color" value="#0f8b6d" aria-label="Chọn màu chủ đạo"><span id="color-value">#0F8B6D</span><button id="reset-settings" class="text-button" type="button">Đặt lại</button></div>
+      </div>
+      <p class="settings-hint">Tên và màu sắc được lưu tự động trên thiết bị này.</p>
     </section>
 
     <section class="section-head"><h2>Thêm giao dịch</h2><span class="muted">Dữ liệu lưu trên thiết bị</span></section>
