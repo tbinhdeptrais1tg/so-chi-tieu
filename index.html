@@ -1,65 +1,42 @@
 <!doctype html>
-<html lang="vi">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0f8b6d" id="theme-color-meta">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Sổ Chi Tiêu" id="apple-title-meta">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192.png">
-  <link rel="apple-touch-startup-image" href="assets/launch-screen.png">
-  <link rel="stylesheet" href="style.css">
-  <title>Sổ Chi Tiêu</title>
-</head>
-<body>
-  <main class="app">
-    <header class="top">
-      <div><p class="eyebrow">QUẢN LÝ TÀI CHÍNH CÁ NHÂN</p><h1 id="app-name-heading">Sổ Chi Tiêu</h1></div>
-      <div class="avatar">₫</div>
-    </header>
-
-    <section class="balance card">
-      <div class="muted">Tổng số dư</div>
-      <div class="amount" id="balance">0 ₫</div>
-      <div class="summary">
-        <div><span class="dot income"></span><span class="muted">Thu nhập</span><b id="income">0 ₫</b></div>
-        <div><span class="dot expense"></span><span class="muted">Chi tiêu</span><b id="expense">0 ₫</b></div>
-      </div>
-    </section>
-
-    <section class="section-head"><h2>Tùy chỉnh ứng dụng</h2><span class="muted">Đổi tên và màu sắc</span></section>
-    <section class="card settings">
-      <label>Tên ứng dụng<input id="app-name-input" maxlength="32" value="Sổ Chi Tiêu" placeholder="Nhập tên ứng dụng"></label>
-      <div class="color-setting">
-        <label for="accent-color">Màu chủ đạo</label>
-        <div class="color-row"><input id="accent-color" type="color" value="#0f8b6d" aria-label="Chọn màu chủ đạo"><span id="color-value">#0F8B6D</span><button id="reset-settings" class="text-button" type="button">Đặt lại</button></div>
-      </div>
-      <p class="settings-hint">Tên và màu sắc được lưu tự động trên thiết bị này.</p>
-    </section>
-
-    <section class="section-head"><h2>Thêm giao dịch</h2><span class="muted">Dữ liệu lưu trên thiết bị</span></section>
-    <form id="transaction-form" class="card form">
-      <div class="segmented">
-        <button type="button" class="seg active" data-type="expense">Chi tiêu</button>
-        <button type="button" class="seg" data-type="income">Thu nhập</button>
-      </div>
-      <label>Số tiền (VNĐ)<input id="amount" inputmode="numeric" placeholder="Ví dụ: 50000" required></label>
-      <label>Danh mục
-        <select id="category">
-          <option>Ăn uống</option><option>Di chuyển</option><option>Học tập</option>
-          <option>Mua sắm</option><option>Giải trí</option><option>Nhà ở</option><option>Lương / Thu nhập</option><option>Khác</option>
-        </select>
-      </label>
-      <label>Ghi chú<input id="note" maxlength="80" placeholder="Không bắt buộc"></label>
-      <button class="primary" type="submit">Lưu giao dịch</button>
-    </form>
-
-    <section class="section-head"><h2>Giao dịch gần đây</h2><button id="clear" class="text-button" type="button">Xóa tất cả</button></section>
-    <section id="transactions" class="card list"><p class="empty">Chưa có giao dịch. Hãy thêm khoản thu hoặc chi đầu tiên.</p></section>
-    <p class="foot">Bản thử nghiệm • Dữ liệu lưu cục bộ trên trình duyệt của bạn.</p>
-  </main>
-  <script src="app.js"></script>
-</body>
-</html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101c16" id="theme-color-meta"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MONii">
+<link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<title>MONii – Money Calendar</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="app-shell">
+<header class="topbar"><div class="brand"><div class="brand-mark">MON<span>ii</span><i>♥</i></div><small>Money Calendar</small></div><div class="top-actions"><button class="round" id="theme-toggle" aria-label="Đổi giao diện">☼</button><div class="month-switch"><button id="prev-month">‹</button><b id="month-label"></b><button id="next-month">›</button></div></div></header>
+<main>
+<section class="page active" id="page-calendar">
+<div class="hero card"><div class="hero-copy"><span class="pill">▣ KHẢ DỤNG THÁNG</span><h1 id="available">0 ₫</h1><p class="tip">💡 Theo dõi chi tiêu đều đặn để quản lý tài chính tốt hơn.</p></div><div class="mascot">🌱<div>🗓️</div><span>🪙</span></div></div>
+<div class="section-title"><h2>🔥 LỊCH TÀI CHÍNH</h2><button class="subtle" id="add-transaction">＋ Giao dịch</button></div>
+<div class="card calendar-card"><div class="totals"><div class="total expense"><small>↗ CHI</small><b id="month-expense">0 ₫</b></div><div class="total income"><small>↙ THU</small><b id="month-income">0 ₫</b></div></div><div class="weekdays"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div><div class="calendar-grid" id="calendar-grid"></div><div class="legend"><span>Mức chi tiêu:</span><b class="low">● &lt;100k</b><b class="mid">● 100k–500k</b><b class="high">● &gt;500k</b></div></div>
+<div class="section-title"><h2>🧾 GIAO DỊCH GẦN ĐÂY</h2></div><div class="card transactions" id="recent-list"><p class="empty">Chưa có giao dịch trong tháng.</p></div>
+</section>
+<section class="page" id="page-stats">
+<div class="page-heading"><h1>Thống Kê Chi Tiêu</h1><div class="month-switch"><button id="stats-prev">‹</button><b id="stats-month"></b><button id="stats-next">›</button></div></div>
+<div class="segmented"><button class="active" data-stat="month">Tháng này</button><button data-stat="trend">Xu hướng</button></div>
+<div class="card chart-card"><div class="donut-wrap"><div class="donut" id="donut"><div><small>TỔNG ĐÃ CHI TIÊU</small><b id="total-spent">0 ₫</b><span>Chăm lá cắt 👆</span></div></div></div><div class="chart-aside"><div class="mascot sleepy">🌱<br>🐻</div></div></div>
+<div class="stat-highlights"><div class="highlight red"><small>↘ TB MỖI NGÀY</small><b id="daily-average">0 ₫</b></div><div class="highlight green"><small>♙ CHI NHIỀU NHẤT</small><b id="top-category">Chưa có</b></div></div>
+<div class="section-title"><h2>↘ TỶ TRỌNG HẠNG MỤC CHI TIÊU 🌿</h2></div><div class="card category-list" id="category-list"><p class="empty">Chưa có dữ liệu.</p></div>
+</section>
+<section class="page" id="page-profile">
+<div class="profile-head"><div class="profile-avatar">₫</div><div><h1 id="profile-app-name">MONii</h1><p>Quản lý tài chính cá nhân</p></div></div>
+<div class="section-title"><h2>GIAO DIỆN & TÙY CHỌN</h2></div>
+<div class="card settings-list">
+<div class="setting-row"><div class="setting-icon sun">☼</div><div class="setting-copy"><b>Giao diện</b><small>Chế độ sáng / tối</small></div><button class="setting-value" id="profile-theme">Chế độ tối</button></div>
+<div class="setting-row"><div class="setting-icon lang">文</div><div class="setting-copy"><b>Tên ứng dụng</b><small>Đổi tên hiển thị</small></div><input class="inline-input" id="app-name" value="MONii" maxlength="24"></div>
+<div class="setting-row"><div class="setting-icon globe">◎</div><div class="setting-copy"><b>Màu chủ đạo</b><small>Tùy chỉnh màu ứng dụng</small></div><input type="color" id="accent-color" value="#2c9568"></div>
+<div class="setting-row"><div class="setting-icon layers">▱</div><div class="setting-copy"><b>Hạng mục chi tiêu</b><small>Ăn uống, Nhà cửa, Di chuyển...</small></div><span class="setting-value">8 mục</span></div>
+<div class="setting-row"><div class="setting-icon wallet">▣</div><div class="setting-copy"><b>Quản lý ví & tài khoản</b><small>Tiền mặt, ngân hàng, ví điện tử</small></div><span class="setting-value">1</span></div>
+<div class="setting-row"><div class="setting-icon calendar">▦</div><div class="setting-copy"><b>Tháng tài chính</b><small>Ngày bắt đầu: 01 hàng tháng</small></div><span class="setting-value">01</span></div>
+<div class="setting-row"><div class="setting-icon phone">▯</div><div class="setting-copy"><b>Rung phản hồi</b><small>Rung nhẹ khi thao tác</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+</div>
+<div class="section-title"><h2>DỮ LIỆU & SAO LƯU</h2></div><div class="card settings-list"><div class="setting-row"><div class="setting-icon cloud">☁</div><div class="setting-copy"><b>Sao lưu dữ liệu</b><small>Dữ liệu hiện được lưu trên thiết bị</small></div><button class="setting-value" id="export-data">Xuất JSON</button></div><div class="setting-row"><div class="setting-icon reset">↻</div><div class="setting-copy"><b>Đặt lại dữ liệu</b><small>Xóa toàn bộ giao dịch trên thiết bị</small></div><button class="setting-value danger" id="clear-data">Xóa</button></div></div>
+</section>
+</main>
+<nav class="tabbar"><button class="tab active" data-page="calendar"><span>▦</span>Lịch</button><button class="tab" data-page="stats"><span>◷</span>Thống kê</button><button class="tab" data-page="profile"><span>♙</span>Cá nhân</button></nav>
+</div>
+<dialog id="transaction-dialog"><form method="dialog" id="transaction-form"><div class="dialog-head"><h2>Thêm giao dịch</h2><button class="close" value="cancel">×</button></div><div class="segmented"><button type="button" class="active" data-type="expense">Chi tiêu</button><button type="button" data-type="income">Thu nhập</button></div><label>Số tiền (VNĐ)<input id="amount" inputmode="numeric" placeholder="Ví dụ: 50000" required></label><label>Danh mục<select id="category"><option>Ăn uống</option><option>Di chuyển</option><option>Học tập</option><option>Mua sắm</option><option>Giải trí</option><option>Nhà cửa</option><option>Lương</option><option>Khác</option></select></label><label>Ngày<input id="date" type="date" required></label><label>Ghi chú<input id="note" maxlength="80" placeholder="Không bắt buộc"></label><button class="primary" id="save-transaction" value="save">Lưu giao dịch</button></form></dialog>
+<script src="app.js"></script></body></html>
