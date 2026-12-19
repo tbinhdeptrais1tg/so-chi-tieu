@@ -1,41 +1,88 @@
 <!doctype html>
-<html lang="vi"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101c16" id="theme-color-meta"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MONii">
-<link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="manifest" href="manifest.webmanifest">
-<title>TBINH – ĐẸP ZAI</title><link rel="stylesheet" href="style.css"></head>
-<body><div class="app-shell">
-<header class="topbar"><div class="brand"><div class="brand-mark">MON<span>ii</span><i>♥</i></div><small>Money Calendar</small></div><div class="top-actions"><button class="round" id="theme-toggle" aria-label="Đổi giao diện">☼</button><div class="month-switch"><button id="prev-month">‹</button><b id="month-label"></b><button id="next-month">›</button></div></div></header>
-<main>
-<section class="page active" id="page-calendar">
-<div class="hero card"><div class="hero-copy"><span class="pill">▣ KHẢ DỤNG THÁNG</span><h1 id="available">0 ₫</h1><p class="tip">💡 Theo dõi chi tiêu đều đặn để quản lý tài chính tốt hơn.</p></div><div class="mascot">🌱<div>🗓️</div><span>🪙</span></div></div>
-<div class="section-title"><h2>🔥 LỊCH TÀI CHÍNH</h2><button class="subtle" id="add-transaction">＋ Giao dịch</button></div>
-<div class="card calendar-card"><div class="totals"><div class="total expense"><small>↗ CHI</small><b id="month-expense">0 ₫</b></div><div class="total income"><small>↙ THU</small><b id="month-income">0 ₫</b></div></div><div class="weekdays"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div><div class="calendar-grid" id="calendar-grid"></div><div class="legend"><span>Mức chi tiêu:</span><b class="low">● &lt;100k</b><b class="mid">● 100k–500k</b><b class="high">● &gt;500k</b></div></div>
-<div class="section-title"><h2>🧾 GIAO DỊCH GẦN ĐÂY</h2></div><div class="card transactions" id="recent-list"><p class="empty">Chưa có giao dịch trong tháng.</p></div>
-</section>
-<section class="page" id="page-stats">
-<div class="page-heading"><h1>Thống Kê Chi Tiêu</h1><div class="month-switch"><button id="stats-prev">‹</button><b id="stats-month"></b><button id="stats-next">›</button></div></div>
-<div class="segmented"><button class="active" data-stat="month">Tháng này</button><button data-stat="trend">Xu hướng</button></div>
-<div class="card chart-card"><div class="donut-wrap"><div class="donut" id="donut"><div><small>TỔNG ĐÃ CHI TIÊU</small><b id="total-spent">0 ₫</b><span>Chăm lá cắt 👆</span></div></div></div><div class="chart-aside"><div class="mascot sleepy">🌱<br>🐻</div></div></div>
-<div class="stat-highlights"><div class="highlight red"><small>↘ TB MỖI NGÀY</small><b id="daily-average">0 ₫</b></div><div class="highlight green"><small>♙ CHI NHIỀU NHẤT</small><b id="top-category">Chưa có</b></div></div>
-<div class="section-title"><h2>↘ TỶ TRỌNG HẠNG MỤC CHI TIÊU 🌿</h2></div><div class="card category-list" id="category-list"><p class="empty">Chưa có dữ liệu.</p></div>
-</section>
-<section class="page" id="page-profile">
-<div class="profile-head"><div class="profile-avatar">₫</div><div><h1 id="profile-app-name">MONii</h1><p>Quản lý tài chính cá nhân</p></div></div>
-<div class="section-title"><h2>GIAO DIỆN & TÙY CHỌN</h2></div>
-<div class="card settings-list">
-<div class="setting-row"><div class="setting-icon sun">☼</div><div class="setting-copy"><b>Giao diện</b><small>Chế độ sáng / tối</small></div><button class="setting-value" id="profile-theme">Chế độ tối</button></div>
-<div class="setting-row"><div class="setting-icon lang">文</div><div class="setting-copy"><b>Tên ứng dụng</b><small>Đổi tên hiển thị</small></div><input class="inline-input" id="app-name" value="MONii" maxlength="24"></div>
-<div class="setting-row"><div class="setting-icon globe">◎</div><div class="setting-copy"><b>Màu chủ đạo</b><small>Tùy chỉnh màu ứng dụng</small></div><input type="color" id="accent-color" value="#2c9568"></div>
-<div class="setting-row"><div class="setting-icon layers">▱</div><div class="setting-copy"><b>Hạng mục chi tiêu</b><small>Ăn uống, Nhà cửa, Di chuyển...</small></div><span class="setting-value">8 mục</span></div>
-<div class="setting-row"><div class="setting-icon wallet">▣</div><div class="setting-copy"><b>Quản lý ví & tài khoản</b><small>Tiền mặt, ngân hàng, ví điện tử</small></div><span class="setting-value">1</span></div>
-<div class="setting-row"><div class="setting-icon calendar">▦</div><div class="setting-copy"><b>Tháng tài chính</b><small>Ngày bắt đầu: 01 hàng tháng</small></div><span class="setting-value">01</span></div>
-</div>
-<div class="section-title"><h2>DỮ LIỆU & SAO LƯU</h2></div><div class="card settings-list"><div class="setting-row"><div class="setting-icon cloud">☁</div><div class="setting-copy"><b>Sao lưu dữ liệu</b><small>Dữ liệu hiện được lưu trên thiết bị</small></div><button class="setting-value" id="export-data">Xuất JSON</button></div><div class="setting-row"><div class="setting-icon reset">↻</div><div class="setting-copy"><b>Đặt lại dữ liệu</b><small>Xóa toàn bộ giao dịch trên thiết bị</small></div><button class="setting-value danger" id="clear-data">Xóa</button></div></div>
-</section>
-</main>
-<nav class="tabbar"><button class="tab active" data-page="calendar"><span>▦</span>Lịch</button><button class="tab" data-page="stats"><span>◷</span>Thống kê</button><button class="tab" data-page="profile"><span>♙</span>Cá nhân</button></nav>
-</div>
-<dialog id="transaction-dialog"><form method="dialog" id="transaction-form"><div class="dialog-head"><h2>Thêm giao dịch</h2><button class="close" value="cancel">×</button></div><div class="segmented"><button type="button" class="active" data-type="expense">Chi tiêu</button><button type="button" data-type="income">Thu nhập</button></div><label>Số tiền (VNĐ)<input id="amount" inputmode="numeric" placeholder="Ví dụ: 50000" required></label><label>Danh mục<select id="category"><option>Ăn uống</option><option>Di chuyển</option><option>Học tập</option><option>Mua sắm</option><option>Giải trí</option><option>Nhà cửa</option><option>Lương</option><option>Khác</option></select></label><label>Ngày<input id="date" type="date" required></label><label>Ghi chú<input id="note" maxlength="80" placeholder="Không bắt buộc"></label><button class="primary" id="save-transaction" value="save">Lưu giao dịch</button></form></dialog>
-<script src="app.js"></script></body></html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Website cá nhân của Phạm Thanh Bình. Kết nối với tôi qua các nền tảng mạng xã hội.">
+  <title>Phạm Thanh Bình | Personal Website</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Về đầu trang"><span class="brand-mark">B.</span><span>THANH BÌNH</span></a>
+    <nav class="desktop-nav" aria-label="Điều hướng chính">
+      <a href="#about">Giới thiệu</a>
+      <a href="#connect">Kết nối</a>
+    </nav>
+    <a class="top-contact" href="#connect">Liên hệ <span>↗</span></a>
+  </header>
+
+  <main id="home">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> PERSONAL WEBSITE</div>
+        <p class="hello">Xin chào, mình là</p>
+        <h1>Phạm Thanh<br><span>Bình.</span></h1>
+        <p class="intro">Chào mừng bạn ghé thăm không gian cá nhân của mình. Đây là nơi mình chia sẻ đôi nét về bản thân và những cách để chúng ta kết nối.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#connect">Kết nối với mình <span>↗</span></a>
+          <a class="text-link" href="#about">Tìm hiểu thêm <span>↓</span></a>
+        </div>
+        <div class="hero-meta"><span>VIỆT NAM</span><i></i><span>OPEN TO CONNECT</span></div>
+      </div>
+
+      <div class="portrait-wrap">
+        <div class="portrait-glow"></div>
+        <div class="portrait-card">
+          <img id="profile-photo" src="assets/avatar-placeholder.svg" alt="Ảnh đại diện của Phạm Thanh Bình">
+          <div class="photo-caption"><span class="caption-line"></span><span>THIS IS ME</span></div>
+        </div>
+        <span class="orbit orbit-a"></span><span class="orbit orbit-b"></span>
+        <div class="floating-tag"><span>✦</span> PERSONAL SPACE</div>
+      </div>
+    </section>
+
+    <section class="about shell" id="about">
+      <div class="section-kicker">01 / ABOUT</div>
+      <div class="about-content">
+        <h2>Một chút<br>về <span>mình.</span></h2>
+        <div class="about-text">
+          <p>Mình là <strong>Phạm Thanh Bình</strong>. Cảm ơn bạn đã dành thời gian ghé thăm website cá nhân này.</p>
+          <p>Mình yêu thích khám phá những điều mới, tìm hiểu công nghệ và kết nối với mọi người. Website sẽ được cập nhật thêm theo thời gian.</p>
+          <div class="mini-facts">
+            <div><span class="fact-number">01</span><span class="fact-label">Luôn học hỏi</span></div>
+            <div><span class="fact-number">02</span><span class="fact-label">Không ngừng khám phá</span></div>
+            <div><span class="fact-number">03</span><span class="fact-label">Sẵn sàng kết nối</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="connect shell" id="connect">
+      <div class="section-kicker">02 / CONTACT</div>
+      <div class="connect-heading">
+        <div><h2>Let's <span>connect.</span></h2><p>Bạn có thể tìm thấy mình trên các nền tảng dưới đây.</p></div>
+        <span class="connect-note">CHOOSE YOUR PLATFORM ↘</span>
+      </div>
+      <div class="social-grid" id="social-grid" aria-label="Các nền tảng liên hệ">
+        <!-- Các liên kết được tạo từ app.js -->
+      </div>
+      <p class="contact-hint">Một số liên kết hiện đang là mẫu. Hãy thay bằng tài khoản thật của bạn trong file <code>app.js</code>.</p>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <a class="brand" href="#home"><span class="brand-mark">B.</span><span>PHẠM THANH BÌNH</span></a>
+    <p>Được tạo với sự tối giản và một chút cá tính. <span>© <span id="year"></span></span></p>
+    <a class="back-top" href="#home">BACK TO TOP ↑</a>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
