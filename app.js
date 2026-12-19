@@ -6,7 +6,7 @@
 */
 const socialLinks = [
   { name: "Telegram", label: "@yourusername", href: "https://t.me/yourusername", icon: "TG", enabled: true },
-  { name: "Facebook", label: "https://facebook.com/tbinhhh.06", href: "https://www.facebook.com/yourprofile", icon: "f", enabled: true },
+  { name: "Facebook", label: "Phạm Thanh Bình", href: "https://facebook.com/tbinhhh.06", icon: "f", enabled: true },
   { name: "Zalo", label: "https://zalo.me/0867891695", href: "https://zalo.me/your-phone-number", icon: "Z", enabled: true },
   { name: "Instagram", label: "@yourusername", href: "https://www.instagram.com/yourusername/", icon: "IG", enabled: true },
   { name: "TikTok", label: "@yourusername", href: "https://www.tiktok.com/@yourusername", icon: "♪", enabled: true },
